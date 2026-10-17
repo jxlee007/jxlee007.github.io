@@ -180,12 +180,12 @@ const randomLink =
 
                         <div class="flex flex-col gap-2 md:gap-3">
                             <CustomLink
-                                href="https://www.instagram.com/"
+                                href={brandLinks.find((link) => link.text === "DEV.TO")?.href || "#"}
                                 target="_blank"
                                 className="text-white hover:text-black hover:bg-white transition-colors duration-300"
                             >
                                 <span
-                                    >INSTAGRAM<i
+                                    >DEV.TO<i
                                         class="ri-arrow-right-up-line ml-1"
                                     ></i></span
                                 >

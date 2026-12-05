@@ -522,8 +522,6 @@ export default async function handler(req, res) {
 
   const buffer = Buffer.from(await imageResponse.arrayBuffer());
   res.setHeader('Content-Type', 'image/png');
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-  res.setHeader('Pragma', 'no-cache');
-  res.setHeader('Expires', '0');
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60');
   res.status(200).send(buffer);
 }

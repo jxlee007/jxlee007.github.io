@@ -3,7 +3,11 @@
 import Dot from '../components/Dot.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { brandLinks } from '../constants/brandLinks';
-const { title = "JX7 Portfolio - Creative Developer & AI Builder" } = Astro.props;
+const {
+  title = "JX7 Portfolio - Creative Developer & AI Builder",
+  description = "JX7 Portfolio - Creative Developer & AI Builder showcasing innovative web experiences",
+  ogImage = "https://jxlee007-github-io.vercel.app/api/og",
+} = Astro.props;
 
 ---
 
@@ -12,9 +16,24 @@ const { title = "JX7 Portfolio - Creative Developer & AI Builder" } = Astro.prop
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="JX7 Portfolio - Creative Developer & AI Builder showcasing innovative web experiences" />
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#000000" />
     <title>{title}</title>
+
+    <!-- Open Graph / WhatsApp Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jxlee007.github.io/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- External CSS -->
     <link
@@ -35,7 +54,7 @@ const { title = "JX7 Portfolio - Creative Developer & AI Builder" } = Astro.prop
     />
 
     <!-- Favicon and custom CSS -->
-    <link rel="icon" href=/icon.ico" />
+    <link rel="icon" href="/icon.ico" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/responsive.css" />
     

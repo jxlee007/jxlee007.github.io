@@ -85,7 +85,7 @@ export default async function handler(req, res) {
           style: {
             display: 'flex',
             borderBottom: '2px solid #262626',
-            height: '76px',
+            height: '84px',
           },
         },
         h(
@@ -95,9 +95,9 @@ export default async function handler(req, res) {
               width: '65%',
               display: 'flex',
               alignItems: 'center',
-              padding: '0 40px',
+              padding: '0 44px',
               borderRight: '2px solid #262626',
-              fontSize: 20,
+              fontSize: 24,
               fontWeight: 700,
               letterSpacing: '0.08em',
               color: '#A3A3A3',
@@ -113,14 +113,14 @@ export default async function handler(req, res) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: '12px',
+              gap: '14px',
               backgroundColor: '#0A0A0A',
-              fontSize: 20,
+              fontSize: 24,
               fontWeight: 700,
               color: '#FACC15',
             },
           },
-          statusDot('#0099FF', 12),
+          statusDot('#0099FF', 14),
           h('span', null, 'OPEN TO WORK')
         )
       ),
@@ -143,23 +143,14 @@ export default async function handler(req, res) {
               width: '65%',
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between',
-              padding: '40px',
+              justifyContent: 'center',
+              gap: '20px',
+              padding: '48px 44px',
               borderRight: '2px solid #262626',
             },
           },
-          h(
-            'div',
-            { style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
-            h('div', { style: { display: 'flex', fontSize: 68, fontWeight: 700, lineHeight: 0.95, letterSpacing: '-0.03em' } }, fullName),
-            h('div', { style: { display: 'flex', fontSize: 28, fontWeight: 700, color: '#FACC15' } }, role)
-          ),
-          h(
-            'div',
-            { style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
-            h('div', { style: { display: 'flex', fontSize: 16, fontWeight: 700, color: '#737373', letterSpacing: '0.1em' } }, 'CURRENT OBJECTIVE'),
-            h('div', { style: { display: 'flex', fontSize: 23, color: '#E5E5E5', lineHeight: 1.35 } }, objective)
-          )
+          h('div', { style: { display: 'flex', fontSize: 96, fontWeight: 700, lineHeight: 0.95, letterSpacing: '-0.03em' } }, fullName),
+          h('div', { style: { display: 'flex', fontSize: 36, fontWeight: 700, lineHeight: 1.15, color: '#FACC15' } }, role)
         ),
 
         // Right Index & Selected Works Cell
@@ -170,26 +161,17 @@ export default async function handler(req, res) {
               width: '35%',
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between',
-              padding: '40px 32px',
+              justifyContent: 'center',
+              gap: '18px',
+              padding: '44px 36px',
               backgroundColor: '#050505',
             },
           },
-          h(
-            'div',
-            { style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
-            h('div', { style: { display: 'flex', fontSize: 16, fontWeight: 700, color: '#737373', letterSpacing: '0.1em' } }, 'SELECTED BUILDS'),
-            h('div', { style: { display: 'flex', fontSize: 22, fontWeight: 700 } }, '01 / PDF QUERY'),
-            h('div', { style: { display: 'flex', fontSize: 22, fontWeight: 700 } }, '02 / LLM COUNCIL'),
-            h('div', { style: { display: 'flex', fontSize: 22, fontWeight: 700 } }, '03 / RAG & AI LITERACY'),
-            h('div', { style: { display: 'flex', fontSize: 22, fontWeight: 700 } }, '04 / CREATIVE WEB DEV')
-          ),
-          h(
-            'div',
-            { style: { display: 'flex', flexDirection: 'column', gap: '4px' } },
-            h('div', { style: { display: 'flex', fontSize: 16, fontWeight: 700, color: '#737373' } }, 'BASE'),
-            h('div', { style: { display: 'flex', fontSize: 22, fontWeight: 700, color: '#FFFFFF' } }, `${location} // REMOTE`)
-          )
+          h('div', { style: { display: 'flex', fontSize: 20, fontWeight: 700, color: '#737373', letterSpacing: '0.1em' } }, 'SELECTED BUILDS'),
+          h('div', { style: { display: 'flex', fontSize: 26, fontWeight: 700 } }, '01 / PDF QUERY'),
+          h('div', { style: { display: 'flex', fontSize: 26, fontWeight: 700 } }, '02 / LLM COUNCIL'),
+          h('div', { style: { display: 'flex', fontSize: 26, fontWeight: 700 } }, '03 / RAG & AI LITERACY'),
+          h('div', { style: { display: 'flex', fontSize: 26, fontWeight: 700 } }, '04 / CREATIVE WEB DEV')
         )
       ),
 
@@ -199,16 +181,15 @@ export default async function handler(req, res) {
         {
           style: {
             display: 'flex',
-            justifyContent: 'space-between',
+            justifyContent: 'flex-start',
             alignItems: 'center',
-            height: '68px',
-            padding: '0 40px',
-            fontSize: 20,
+            height: '80px',
+            padding: '0 44px',
+            fontSize: 24,
             fontWeight: 700,
           },
         },
-        h('span', { style: { color: '#737373' } }, 'AI LITERACY  /  RAG SYSTEMS  /  AGENTIC SOLUTIONS'),
-        h('span', { style: { color: '#FACC15' } }, 'jxlee007.github.io ->')
+        h('span', { style: { color: '#737373' } }, 'AI LITERACY  /  RAG SYSTEMS  /  AGENTIC SOLUTIONS')
       )
     ),
 
@@ -239,25 +220,16 @@ export default async function handler(req, res) {
             justifyContent: 'space-between',
             alignItems: 'center',
             borderBottom: '1px solid #262626',
-            paddingBottom: '20px',
-            fontSize: 18,
+            paddingBottom: '22px',
+            fontSize: 22,
             fontWeight: 700,
+            color: '#737373',
           },
         },
-        h(
-          'div',
-          { style: { display: 'flex', gap: '28px', color: '#737373' } },
-          h('span', { style: { color: '#FFFFFF' } }, '/01 MAIN HOME'),
-          h('span', null, '/02 ABOUT JX7'),
-          h('span', null, '/03 WORKS'),
-          h('span', null, '/04 CONTACT')
-        ),
-        h(
-          'div',
-          { style: { display: 'flex', alignItems: 'center', gap: '10px', color: '#FACC15' } },
-          statusDot('#0099FF', 10),
-          h('span', null, 'AVAILABLE FREELANCE')
-        )
+        h('span', { style: { color: '#FFFFFF' } }, '/01 MAIN HOME'),
+        h('span', null, '/02 ABOUT JX7'),
+        h('span', null, '/03 WORKS'),
+        h('span', null, '/04 CONTACT')
       ),
 
       // Center Stacked Monumental Typography (J X L E E / 0 0 7)
@@ -266,32 +238,14 @@ export default async function handler(req, res) {
         {
           style: {
             display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            padding: '12px 0',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px 0',
           },
         },
-        h(
-          'div',
-          { style: { display: 'flex', flexDirection: 'column' } },
-          h('div', { style: { display: 'flex', fontSize: 112, fontWeight: 700, lineHeight: 0.88, letterSpacing: '0.14em' } }, 'JXLEE'),
-          h('div', { style: { display: 'flex', fontSize: 112, fontWeight: 700, lineHeight: 0.92, letterSpacing: '0.14em', color: '#FACC15' } }, '007')
-        ),
-        h(
-          'div',
-          {
-            style: {
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-end',
-              maxWidth: '430px',
-              gap: '12px',
-              textAlign: 'right',
-            },
-          },
-          h('div', { style: { display: 'flex', fontSize: 22, fontWeight: 700, color: '#FFFFFF' } }, "I'M A CREATIVE AI INNOVATOR."),
-          h('div', { style: { display: 'flex', fontSize: 20, color: '#A3A3A3', lineHeight: 1.35 } }, objective)
-        )
+        h('div', { style: { display: 'flex', fontSize: 148, fontWeight: 700, lineHeight: 0.9, letterSpacing: '0.16em' } }, 'JXLEE'),
+        h('div', { style: { display: 'flex', fontSize: 148, fontWeight: 700, lineHeight: 0.94, letterSpacing: '0.16em', color: '#FACC15' } }, '007')
       ),
 
       // Bottom Repeating Ticker Strip
@@ -300,17 +254,16 @@ export default async function handler(req, res) {
         {
           style: {
             display: 'flex',
-            justifyContent: 'space-between',
+            justifyContent: 'center',
             alignItems: 'center',
             backgroundColor: '#111111',
             border: '1px solid #262626',
-            padding: '16px 24px',
-            fontSize: 20,
+            padding: '18px 28px',
+            fontSize: 26,
             fontWeight: 700,
           },
         },
-        h('span', { style: { color: '#FACC15' } }, `/ / / ${role.toUpperCase()}`),
-        h('span', { style: { color: '#737373' } }, 'JX7 PORTFOLIO')
+        h('span', { style: { color: '#FACC15' } }, `/ / / ${role.toUpperCase()}`)
       )
     ),
 

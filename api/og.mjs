@@ -36,6 +36,43 @@ const statusDot = (color = '#0099FF', size = 12) =>
     },
   });
 
+const GLYPH_ROWS = [
+  '.#####...#####',
+  '.#.......#.#.#',
+  '.#.......#.#.#',
+  '#####....#...#',
+  '..............',
+  '#...#.....###.',
+  '.#.#.....#...#',
+  '..#......#...#',
+  '.#.#.....#...#',
+  '#...#.....###.',
+  '..............',
+  '....#.....###.',
+  '....#....#...#',
+  '....#....#...#',
+  '....#....#...#',
+  '#####.....###.',
+  '..............',
+  '#####....#...#',
+  '#.#.#....#..#.',
+  '#.#.#....#.#..',
+  '#.#.#....##...',
+  '#...#....#....',
+];
+
+const jxleeGlyph = (color = '#FACC15', scale = 6) => {
+  const rects = [];
+  GLYPH_ROWS.forEach((row, y) => {
+    for (let x = 0; x < row.length; x++) {
+      if (row[x] === '#') {
+        rects.push(h('rect', { key: `${x}-${y}`, x, y, width: 1, height: 1, fill: color }));
+      }
+    }
+  });
+  return h('svg', { width: 14 * scale, height: 22 * scale, viewBox: '0 0 14 22' }, rects);
+};
+
 export default async function handler(req, res) {
   const startTime = Date.now();
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
@@ -58,7 +95,9 @@ export default async function handler(req, res) {
 
   const fontFamily = fontData ? '"Space Grotesk", sans-serif' : 'sans-serif';
   const renderMs = Math.max(1, Date.now() - startTime);
-  const isoTimestamp = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+  const now = new Date();
+  const utcDate = now.toISOString().slice(0, 10);
+  const utcTime = now.toISOString().slice(11, 19) + ' UTC';
 
   const variants = [
     // =========================================================================
@@ -163,15 +202,15 @@ export default async function handler(req, res) {
               flexDirection: 'column',
               justifyContent: 'center',
               gap: '18px',
-              padding: '44px 36px',
+              padding: '40px 28px',
               backgroundColor: '#050505',
             },
           },
-          h('div', { style: { display: 'flex', fontSize: 20, fontWeight: 700, color: '#737373', letterSpacing: '0.1em' } }, 'SELECTED BUILDS'),
-          h('div', { style: { display: 'flex', fontSize: 26, fontWeight: 700 } }, '01 / PDF QUERY'),
-          h('div', { style: { display: 'flex', fontSize: 26, fontWeight: 700 } }, '02 / LLM COUNCIL'),
-          h('div', { style: { display: 'flex', fontSize: 26, fontWeight: 700 } }, '03 / RAG & AI LITERACY'),
-          h('div', { style: { display: 'flex', fontSize: 26, fontWeight: 700 } }, '04 / CREATIVE WEB DEV')
+          h('div', { style: { display: 'flex', fontSize: 24, fontWeight: 700, color: '#737373', letterSpacing: '0.1em' } }, 'SELECTED BUILDS'),
+          h('div', { style: { display: 'flex', fontSize: 28, fontWeight: 700 } }, '01 / PDF QUERY'),
+          h('div', { style: { display: 'flex', fontSize: 28, fontWeight: 700 } }, '02 / LLM COUNCIL'),
+          h('div', { style: { display: 'flex', fontSize: 28, fontWeight: 700 } }, '03 / RAG & AI LITERACY'),
+          h('div', { style: { display: 'flex', fontSize: 28, fontWeight: 700 } }, '04 / CREATIVE WEB DEV')
         )
       ),
 
@@ -183,9 +222,9 @@ export default async function handler(req, res) {
             display: 'flex',
             justifyContent: 'flex-start',
             alignItems: 'center',
-            height: '80px',
+            height: '84px',
             padding: '0 44px',
-            fontSize: 24,
+            fontSize: 32,
             fontWeight: 700,
           },
         },
@@ -221,7 +260,7 @@ export default async function handler(req, res) {
             alignItems: 'center',
             borderBottom: '1px solid #262626',
             paddingBottom: '22px',
-            fontSize: 22,
+            fontSize: 28,
             fontWeight: 700,
             color: '#737373',
           },
@@ -259,7 +298,7 @@ export default async function handler(req, res) {
             backgroundColor: '#111111',
             border: '1px solid #262626',
             padding: '18px 28px',
-            fontSize: 26,
+            fontSize: 34,
             fontWeight: 700,
           },
         },
@@ -299,32 +338,31 @@ export default async function handler(req, res) {
               gap: '12px',
               backgroundColor: '#0F172A',
               border: '1px solid #0099FF',
-              padding: '10px 20px',
-              fontSize: 18,
+              padding: '12px 22px',
+              fontSize: 28,
               fontWeight: 700,
               color: '#FACC15',
             },
           },
-          statusDot('#22C55E', 10),
-          h('span', null, 'jxlee007.github.io // LIVE SATORI PIPELINE')
+          statusDot('#22C55E', 12),
+          h('span', null, `LIVE // ${utcDate}`)
         ),
-        h('div', { style: { display: 'flex', fontSize: 20, fontWeight: 700, color: '#22C55E' } }, `200 OK (${renderMs}ms)`)
+        h('div', { style: { display: 'flex', fontSize: 30, fontWeight: 700, color: '#22C55E' } }, `200 OK (${renderMs}ms)`)
       ),
 
-      // Center Narrative Block
+      // Center Narrative Block (larger to fill estate)
       h(
         'div',
-        { style: { display: 'flex', flexDirection: 'column', gap: '18px' } },
-        h('div', { style: { display: 'flex', fontSize: 22, color: '#FACC15', fontWeight: 700, letterSpacing: '0.06em' } }, 'WELCOME TO JX7 (jxlee007.github.io)'),
-        h('div', { style: { display: 'flex', fontSize: 44, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.1 } }, `${fullName} | ${role}`),
+        { style: { display: 'flex', flexDirection: 'column', gap: '20px' } },
+        h('div', { style: { display: 'flex', fontSize: 30, color: '#FACC15', fontWeight: 700, letterSpacing: '0.04em' } }, 'WELCOME TO JX7 '),
         h(
           'div',
-          { style: { display: 'flex', fontSize: 24, color: '#CBD5E1', lineHeight: 1.45, maxWidth: '1020px' } },
-          "That preview card isn't a static image -- it's compiled on the fly via a GitHub Pages + Vercel Satori pipeline I built to replace GitHub's generic avatar with a live, rotating card."
+          { style: { display: 'flex', fontSize: 36, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.35, maxWidth: '1060px' } },
+          "This preview card isn't a static image -- it's compiled on the fly via a GitHub Pages + Vercel Satori pipeline to replace my generic Github avatar with a live previw card."
         )
       ),
 
-      // Bottom Footer & Live Timestamp
+      // Bottom Footer (Identity moved here) & Live Timestamp
       h(
         'div',
         {
@@ -332,12 +370,12 @@ export default async function handler(req, res) {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderTop: '1px solid #1E293B',
-            paddingTop: '20px',
+            borderTop: '2px solid #1E293B',
+            paddingTop: '22px',
           },
         },
-        h('div', { style: { display: 'flex', fontSize: 22, fontWeight: 700, color: '#FACC15' } }, 'Building AI-powered web experiences'),
-        h('div', { style: { display: 'flex', fontSize: 17, color: '#94A3B8', fontWeight: 700 } }, isoTimestamp)
+        h('div', { style: { display: 'flex', fontSize: 34, fontWeight: 700, color: '#FACC15' } }, `${fullName} | ${role}`),
+        h('div', { style: { display: 'flex', fontSize: 28, color: '#94A3B8', fontWeight: 700 } }, utcTime)
       )
     ),
 
@@ -370,8 +408,8 @@ export default async function handler(req, res) {
             alignItems: 'center',
             backgroundColor: '#000000',
             color: '#FFFFFF',
-            padding: '14px 24px',
-            fontSize: 20,
+            padding: '16px 26px',
+            fontSize: 28,
             fontWeight: 700,
           },
         },
@@ -379,83 +417,102 @@ export default async function handler(req, res) {
         h('span', { style: { color: '#EC4899' } }, '[ JX7 // LAB ]')
       ),
 
-      // Center Giant Brutalist Type
-      h(
-        'div',
-        { style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
-        h(
-          'div',
-          {
-            style: {
-              display: 'flex',
-              fontSize: 104,
-              fontWeight: 700,
-              lineHeight: 0.9,
-              letterSpacing: '-0.04em',
-              color: '#000000',
-            },
-          },
-          'UNEXPECTED'
-        ),
-        h(
-          'div',
-          {
-            style: {
-              display: 'flex',
-              alignItems: 'center',
-              gap: '24px',
-            },
-          },
-          h(
-            'span',
-            {
-              style: {
-                fontSize: 104,
-                fontWeight: 700,
-                lineHeight: 0.9,
-                letterSpacing: '-0.04em',
-                color: '#FFFFFF',
-                backgroundColor: '#000000',
-                padding: '4px 20px',
-              },
-            },
-            'SOLUTIONS'
-          ),
-          h(
-            'div',
-            { style: { display: 'flex', flexDirection: 'column', fontSize: 22, fontWeight: 700, lineHeight: 1.25 } },
-            h('span', null, `${fullName} (${handle})`),
-            h('span', null, role)
-          )
-        )
-      ),
-
-      // Bottom High-Contrast Bar
+      // Main Split Area: Left (Headline + Divider + Footer) | Right (Full-Height Blue Glyph Button)
       h(
         'div',
         {
           style: {
             display: 'flex',
+            flex: 1,
             justifyContent: 'space-between',
-            alignItems: 'center',
-            borderTop: '4px solid #000000',
-            paddingTop: '18px',
-            fontSize: 22,
-            fontWeight: 700,
+            alignItems: 'stretch',
+            marginTop: '28px',
           },
         },
-        h('span', { style: { maxWidth: '780px' } }, objective),
+        // Left Column
         h(
-          'span',
+          'div',
           {
             style: {
-              backgroundColor: '#0099FF',
-              color: '#000000',
-              padding: '8px 18px',
-              border: '3px solid #000000',
+              width: '66%',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
             },
           },
-          'jxlee007.github.io'
+          h(
+            'div',
+            { style: { flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '8px' } },
+            h(
+              'div',
+              {
+                style: {
+                  display: 'flex',
+                  fontSize: 104,
+                  fontWeight: 700,
+                  lineHeight: 0.9,
+                  letterSpacing: '-0.04em',
+                  color: '#000000',
+                },
+              },
+              'AI_EXPECTED'
+            ),
+            h(
+              'div',
+              {
+                style: {
+                  display: 'flex',
+                  alignItems: 'center',
+                },
+              },
+              h(
+                'span',
+                {
+                  style: {
+                    fontSize: 104,
+                    fontWeight: 700,
+                    lineHeight: 0.9,
+                    letterSpacing: '-0.04em',
+                    color: '#FFFFFF',
+                    backgroundColor: '#000000',
+                    padding: '4px 20px',
+                  },
+                },
+                'SOLUTIONS'
+              )
+            )
+          ),
+          h(
+            'div',
+            {
+              style: {
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '16px',
+                fontSize: 28,
+                fontWeight: 700,
+              },
+            },
+            h('div', { style: { display: 'flex', width: '92%', height: '4px', backgroundColor: '#000000' } }),
+            h('span', null, `${fullName}  ///  AI Engineer + Creative Developer`)
+          )
+        ),
+
+        // Right Column: Enlarged Blue Glyph Button filling the empty space
+        h(
+          'div',
+          {
+            style: {
+              width: '30%',
+              height: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: '#0099FF',
+              border: '4px solid #000000',
+            },
+          },
+          jxleeGlyph('#FACC15', 13)
         )
       )
     ),
